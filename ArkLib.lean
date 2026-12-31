@@ -1070,6 +1070,7 @@ public import ArkLib.Interactive.Security.Implications.BadEvents
 public import ArkLib.Interactive.Security.Implications.KnowledgeSoundness
 public import ArkLib.Interactive.Security.Implications.MeasuredKnowledgeSoundness
 public import ArkLib.Interactive.Security.Implications.RoundByRound
+public import ArkLib.Interactive.Security.Implications.UnitWitness
 public import ArkLib.Interactive.Security.KnowledgeSoundness
 public import ArkLib.Interactive.Security.LegacyZeroKnowledge
 public import ArkLib.Interactive.Security.MeasuredKnowledgeSoundness
@@ -1289,6 +1290,7 @@ public import ArkLib.ProofSystem.Binius.BinaryBasefold.Soundness.Lift
 public import ArkLib.ProofSystem.Binius.BinaryBasefold.Soundness.QueryPhasePrelims
 public import ArkLib.ProofSystem.Binius.BinaryBasefold.Soundness.QueryPhaseSoundness
 public import ArkLib.ProofSystem.Binius.BinaryBasefold.Soundness.QueryRejection
+public import ArkLib.ProofSystem.Binius.BinaryBasefold.Soundness.Terminal
 public import ArkLib.ProofSystem.Binius.BinaryBasefold.Spec
 public import ArkLib.ProofSystem.Binius.BinaryBasefold.Steps
 public import ArkLib.ProofSystem.Binius.BinaryBasefold.Steps.Commit
@@ -1432,10 +1434,12 @@ public import ArkLib.ProofSystem.RingSwitching.Packing.Prelude
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.Basic
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.Knowledge
+public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.Polynomial
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.Round
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.RoundExecution
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.RoundSecurity
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.SeqCompose
+public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.Table
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProductSumcheck.Terminal
 public import ArkLib.ProofSystem.RingSwitching.Packing.Profile
 public import ArkLib.ProofSystem.RingSwitching.Packing.ProfileCoordinates
@@ -1443,6 +1447,7 @@ public import ArkLib.ProofSystem.RingSwitching.Packing.ProfileLayout
 public import ArkLib.ProofSystem.RingSwitching.Packing.Relations
 public import ArkLib.ProofSystem.RingSwitching.Packing.RingSwitch
 public import ArkLib.ProofSystem.RingSwitching.Packing.TensorPrefix
+public import ArkLib.ProofSystem.RingSwitching.Packing.TensorPrefix.Table
 public import ArkLib.ProofSystem.RingSwitching.Residue.Kernel
 public import ArkLib.ProofSystem.RingSwitching.Residue.Recurrence
 public import ArkLib.ProofSystem.RingSwitching.Residue.Soundness
@@ -1588,6 +1593,7 @@ public import ArkLib.Security.PermutationProgramming.PermutationTrace
 public import ArkLib.Security.PermutationProgramming.Subdistribution
 public import ArkLib.Security.PermutationProgramming.UniformRestriction
 public import ArkLib.Security.PrivateCoins
+public import ArkLib.ToCompPoly.Fields.Binary.AdditiveNTT.GaoMateer
 public import ArkLib.ToCompPoly.LinearAlgebra.GaussJordan
 public import ArkLib.ToCompPoly.Multilinear.Basic
 public import ArkLib.ToCompPoly.Multilinear.Collision
