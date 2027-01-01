@@ -889,6 +889,7 @@ public import ArkLib.Interactive.Choreo.Projection
 public import ArkLib.Interactive.Choreo.Public
 public import ArkLib.Interactive.Choreo.Repeat
 public import ArkLib.Interactive.Choreo.Soundness
+public import ArkLib.Interactive.Choreo.UniformLifts
 public import ArkLib.Interactive.Composition
 public import ArkLib.Interactive.Composition.Reduction
 public import ArkLib.Interactive.Execution
