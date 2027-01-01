@@ -51,6 +51,9 @@ including an empty one. The Reed–Solomon specialization
 
 ## Main statements
 
+* `Code.IsProjectionBad.of_le`, `Code.not_isProjectionBad_of_card_lt` and
+  `Code.not_isProjectionBad_top`: a bad seed is bad at every lower threshold, and no seed is bad
+  above the block length or for the full code.
 * `Code.not_isProjectionBad_of_forall_hasExactAgreement` and
   `Code.hasExactAgreement_of_not_isProjectionBad`, combined in
   `Code.forall_hasExactAgreement_iff_not_isProjectionBad`.
@@ -136,6 +139,34 @@ theorem DeterminedByAgreement.moduleInterleavedCode {κ : Type*} {C : ModuleCode
     fun i hi ↦ congrFun (hcc' i hi) r) i
 
 end Definitions
+
+section Threshold
+
+variable {ι F A ℓ S : Type*} [Semiring F] [AddCommMonoid A] [Module F A] [Fintype ℓ]
+  {G : S → ℓ → F} {C : ModuleCode ι F A} {a : ℕ}
+
+/-- **A projection-bad seed is projection-bad at every lower threshold.** The coordinate set that
+witnesses the threshold `a'` witnesses every `a ≤ a'`. -/
+theorem IsProjectionBad.of_le {a' : ℕ} {x : S} {U : ℓ → ι → A} (h : a ≤ a')
+    (hbad : IsProjectionBad G C a' x U) : IsProjectionBad G C a x U := by
+  obtain ⟨T, hT, hrest⟩ := hbad
+  exact ⟨T, h.trans hT, hrest⟩
+
+/-- **No seed is projection-bad above the block length.** If `Fintype.card ι < a`, no coordinate
+set has `a` elements. -/
+theorem not_isProjectionBad_of_card_lt [Fintype ι] (h : Fintype.card ι < a) (x : S)
+    (U : ℓ → ι → A) : ¬ IsProjectionBad G C a x U := by
+  rintro ⟨T, hT, -⟩
+  exact absurd (hT.trans (Finset.card_le_univ T)) (not_le.mpr h)
+
+/-- **No seed is projection-bad for the full code.** Every word `U j` is a codeword of `⊤`, so it
+agrees with a codeword on every coordinate set. -/
+theorem not_isProjectionBad_top (x : S) (U : ℓ → ι → A) :
+    ¬ IsProjectionBad G (⊤ : ModuleCode ι F A) a x U := by
+  rintro ⟨T, -, -, j, hj⟩
+  exact hj ((mem_projectedCodeSubmod_iff _ T _).mpr ⟨U j, Submodule.mem_top, rfl⟩)
+
+end Threshold
 
 section Exactness
 
