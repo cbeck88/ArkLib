@@ -175,6 +175,14 @@ theorem comp_id (m : OracleMap In Out) : m.comp (OracleMap.id In) = m := by
   simp only [OracleMap.comp, OracleMap.mk.injEq]
   exact ⟨rfl, QueryImpl.ext fun q => simulateQ_ofLift_eq_self (impl q)⟩
 
+/-- Composition of oracle maps is associative. -/
+theorem comp_assoc (g : OracleMap Out Other) (h : OracleMap Mid Out) (k : OracleMap In Mid) :
+    (g.comp h).comp k = g.comp (h.comp k) := by
+  simp only [OracleMap.comp, OracleMap.mk.injEq]
+  exact ⟨rfl, QueryImpl.ext fun q => by
+    rw [QueryImpl.apply_compose, QueryImpl.apply_compose, QueryImpl.apply_compose,
+      QueryImpl.simulateQ_compose]⟩
+
 /-- Keep the left side of a sum bundle. Inlining erases the unused bundle interpreters when a
 computable verifier specializes this projection to a mathematical oracle family. -/
 @[macro_inline]

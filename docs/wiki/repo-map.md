@@ -85,7 +85,10 @@ home_page/            site assets and assembled website root
   `verifier`, `oracleVerifier`, and `oracleAccepts` (`Public.lean`), step-by-step choreographies
   and their verifier projections through `toPublic` (`Basic.lean`), prover and reduction projections with joint execution
   (`Projection.lean`), and oracle-bundle erasure (`Erase.lean`). `Choreo/Composition.lean` adds
-  sequential composition (`bindPath`, `bind`) and `toOracleMode`. `Choreo/Completeness.lean`
+  sequential composition (`bindPath`, `bind`) and `toOracleMode`. `Choreo/QueryLog.lean` computes
+  the query log of a script verifier's decision by recursion on the script
+  (`VerifierComp.queryLog`, `Public.queryLog`), and shows that `OracleVerifier.verifyWithLog` and
+  `OracleVerifier.runWithLog` return this log. `Choreo/Completeness.lean`
   composes perfect completeness. `Choreo/CompletenessError.lean` states completeness outside bad
   events at the challenges (`CompleteOutside`), composes it, and bounds the completeness error by
   the bad events' probabilities. Those bounds (`BadEventTree.Bounded`) are taken under the chosen
