@@ -12,9 +12,10 @@ import ArkLib.Data.CodingTheory.InterleavedCode.ExactAgreement
 These clients check that the hypothesis `DeterminedByAgreement` of
 `hasExactAgreement_of_not_isProjectionBad` cannot be dropped, compute a uniform guarantee with
 no exceptional seeds for the zero code, and instantiate the counting transfer at both
-alternatives of its seed-count hypothesis and at an empty row type. The last clients exhibit a
-projection-bad seed and apply the threshold lemmas `IsProjectionBad.of_le`,
-`not_isProjectionBad_of_card_lt` and `not_isProjectionBad_top`.
+alternatives of its seed-count hypothesis and at an empty row type. The first two of these
+apply `not_isProjectionBad_top` and `not_isProjectionBad_of_forall_mem`. The last clients
+exhibit a projection-bad seed and apply `IsProjectionBad.of_le` and
+`not_isProjectionBad_of_card_lt`.
 -/
 
 open Code LinearCode
@@ -31,9 +32,8 @@ def ones : Fin 1 → Fin 2 → ℚ := fun _ _ ↦ 1
 def c₀ : Fin 2 → ℚ := ![0, 1]
 
 -- In the full code no seed is projection-bad.
-example : ¬ IsProjectionBad zeroBatch (⊤ : ModuleCode (Fin 2) ℚ ℚ) 1 () ones := by
-  rintro ⟨T, -, -, j, hj⟩
-  exact hj ((mem_projectedCodeSubmod_iff _ T _).mpr ⟨ones j, Submodule.mem_top, rfl⟩)
+example : ¬ IsProjectionBad zeroBatch (⊤ : ModuleCode (Fin 2) ℚ ℚ) 1 () ones :=
+  not_isProjectionBad_top () ones
 
 -- Yet `c₀` agrees with the combined word on one coordinate and has no exact agreement, because
 -- the only combination with coefficients `zeroBatch ()` is `0`.
@@ -60,8 +60,7 @@ example {S ℓ : Type} [Fintype ℓ] (G : S → ℓ → ℚ) (a : ℕ) :
   have : {x | IsProjectionBad G (⊥ : ModuleCode (Fin 3) ℚ ℚ) a x 0} = ∅ := by
     ext x
     simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
-    rintro ⟨T, -, -, j, hj⟩
-    exact hj ((mem_projectedCodeSubmod_iff _ T _).mpr ⟨0, Submodule.zero_mem _, rfl⟩)
+    exact not_isProjectionBad_of_forall_mem (fun _ ↦ Submodule.zero_mem _) x
   simp [this]
 
 -- Seed space `F`: the first alternative of the seed-count hypothesis.
@@ -96,9 +95,10 @@ example {ι ℓ : Type} [Fintype ℓ] [Finite ι] (G : ℚ → ℓ → ℚ) (C :
     UniformExactAgreement G (C^⋈(Fin 0)) a e U :=
   uniformExactAgreement_moduleInterleavedCode G C a (Or.inl le_rfl) hC hscalar U
 
--- A projection-bad seed. For the zero code on two coordinates, the zero combination agrees with
--- the codeword `0` on `{0}`, and the word `ones` agrees with no codeword there.
-example : IsProjectionBad zeroBatch (⊥ : ModuleCode (Fin 2) ℚ ℚ) 1 () ones := by
+/-- A projection-bad seed. For the zero code on two coordinates, the zero combination agrees with
+the codeword `0` on `{0}`, and the word `ones` agrees with no codeword there. -/
+private theorem isProjectionBad_ones :
+    IsProjectionBad zeroBatch (⊥ : ModuleCode (Fin 2) ℚ ℚ) 1 () ones := by
   refine ⟨{0}, by simp, (mem_projectedCodeSubmod_iff _ _ _).mpr ⟨0, Submodule.zero_mem _, ?_⟩,
     0, fun h ↦ ?_⟩
   · funext i
@@ -108,19 +108,13 @@ example : IsProjectionBad zeroBatch (⊥ : ModuleCode (Fin 2) ℚ ℚ) 1 () ones
     rw [(Submodule.mem_bot ℚ).mp hc] at this
     simp [projectedWord, ones] at this
 
--- A bad seed at threshold `1` is bad at threshold `0`.
-example (h : IsProjectionBad zeroBatch (⊥ : ModuleCode (Fin 2) ℚ ℚ) 1 () ones) :
-    IsProjectionBad zeroBatch (⊥ : ModuleCode (Fin 2) ℚ ℚ) 0 () ones :=
-  h.of_le (Nat.zero_le 1)
+-- The seed that is bad at threshold `1` is bad at threshold `0`.
+example : IsProjectionBad zeroBatch (⊥ : ModuleCode (Fin 2) ℚ ℚ) 0 () ones :=
+  isProjectionBad_ones.of_le (Nat.zero_le 1)
 
 -- On two coordinates no seed is projection-bad at threshold `3`, for any code, including the
 -- zero code of the first client above.
 example (C : ModuleCode (Fin 2) ℚ ℚ) : ¬ IsProjectionBad zeroBatch C 3 () ones :=
   not_isProjectionBad_of_card_lt (by simp) () ones
-
--- In the full code no seed is projection-bad, at any threshold and for any family.
-example {S ℓ : Type} [Fintype ℓ] (G : S → ℓ → ℚ) (a : ℕ) (x : S) (U : ℓ → Fin 2 → ℚ) :
-    ¬ IsProjectionBad G (⊤ : ModuleCode (Fin 2) ℚ ℚ) a x U :=
-  not_isProjectionBad_top x U
 
 end ExactAgreementTest

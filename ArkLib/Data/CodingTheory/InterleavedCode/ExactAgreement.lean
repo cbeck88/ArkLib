@@ -52,8 +52,8 @@ including an empty one. The Reed–Solomon specialization
 ## Main statements
 
 * `Code.IsProjectionBad.of_le`, `Code.not_isProjectionBad_of_card_lt` and
-  `Code.not_isProjectionBad_top`: a bad seed is bad at every lower threshold, and no seed is bad
-  above the block length or for the full code.
+  `Code.not_isProjectionBad_of_forall_mem`: a bad seed is bad at every lower threshold, and no
+  seed is bad above the block length or for a family of codewords.
 * `Code.not_isProjectionBad_of_forall_hasExactAgreement` and
   `Code.hasExactAgreement_of_not_isProjectionBad`, combined in
   `Code.forall_hasExactAgreement_iff_not_isProjectionBad`.
@@ -159,12 +159,18 @@ theorem not_isProjectionBad_of_card_lt [Fintype ι] (h : Fintype.card ι < a) (x
   rintro ⟨T, hT, -⟩
   exact absurd (hT.trans (Finset.card_le_univ T)) (not_le.mpr h)
 
-/-- **No seed is projection-bad for the full code.** Every word `U j` is a codeword of `⊤`, so it
-agrees with a codeword on every coordinate set. -/
-theorem not_isProjectionBad_top (x : S) (U : ℓ → ι → A) :
-    ¬ IsProjectionBad G (⊤ : ModuleCode ι F A) a x U := by
+/-- **No seed is projection-bad for a family of codewords.** Every word `U j` is a codeword, so
+it agrees with a codeword on every coordinate set. This is `not_isMCA_of_forall_mem` at an integer
+threshold. -/
+theorem not_isProjectionBad_of_forall_mem {U : ℓ → ι → A} (hU : ∀ j, U j ∈ C) (x : S) :
+    ¬ IsProjectionBad G C a x U := by
   rintro ⟨T, -, -, j, hj⟩
-  exact hj ((mem_projectedCodeSubmod_iff _ T _).mpr ⟨U j, Submodule.mem_top, rfl⟩)
+  exact hj ((mem_projectedCodeSubmod_iff _ T _).mpr ⟨U j, hU j, rfl⟩)
+
+/-- **No seed is projection-bad for the full code.** Every word is a codeword of `⊤`. -/
+theorem not_isProjectionBad_top (x : S) (U : ℓ → ι → A) :
+    ¬ IsProjectionBad G (⊤ : ModuleCode ι F A) a x U :=
+  not_isProjectionBad_of_forall_mem (fun _ ↦ Submodule.mem_top) x
 
 end Threshold
 
